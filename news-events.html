@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>News & Events — Ekiti Knowledge Zone</title>
+  <meta name="description" content="Stay updated with the latest news, press releases, and events from Ekiti Knowledge Zone — Africa's premier innovation and technology hub.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" type="image/png" href="images/favicon-Ekiti-state-knowledge-zone-trans-2024.png">
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.0.3/src/regular/style.css">
+  <style>
+    /* ===== NEWS & EVENTS PAGE STYLES ===== */
+
+    .page-hero {
+      position: relative;
+      min-height: 50vh;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background: var(--bg-primary);
+    }
+
+    .page-hero .container {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+      padding-top: 100px;
+      padding-bottom: 60px;
+    }
+
+    .page-hero-text h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      font-weight: 800;
+      line-height: 1.1;
+      margin-bottom: 20px;
+      color: var(--text-primary);
+    }
+
+    .page-hero-text .hero-play {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 20px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      background: var(--glass-bg);
+      margin-top: 12px;
+    }
+
+    .page-hero-text .hero-play:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+      transform: scale(1.1);
+    }
+
+    .page-hero-image {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+    }
+
+    .page-hero-image img {
+      width: 100%;
+      height: 350px;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* News Grid */
+    .news-section {
+      padding: 72px 0;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      margin-top: 48px;
+    }
+
+    .news-card {
+      background: var(--glass-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: all 0.3s ease;
+      text-decoration: none;
+      display: block;
+    }
+
+    .news-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 8px 32px rgba(0, 166, 81, 0.1);
+    }
+
+    .news-card-img {
+      height: 200px;
+      overflow: hidden;
+    }
+
+    .news-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    .news-card:hover .news-card-img img {
+      transform: scale(1.05);
+    }
+
+    .news-card-body {
+      padding: 24px;
+    }
+
+    .news-card-body h3 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+
+    .news-card-body .arrow {
+      color: var(--text-secondary);
+      font-size: 18px;
+      transition: color 0.3s, transform 0.3s;
+    }
+
+    .news-card:hover .arrow {
+      color: var(--primary);
+      transform: translateX(4px);
+    }
+
+    /* CTA */
+    .news-cta {
+      padding: 72px 0;
+      text-align: center;
+    }
+
+    .cta-box {
+      background: linear-gradient(135deg, rgba(0,166,81,0.12), rgba(232,118,42,0.12));
+      border: 1px solid var(--primary);
+      border-radius: var(--radius-lg);
+      padding: 56px 40px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-box h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 24px;
+    }
+
+    /* Search Overlay */
+    .search-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.85);
+      backdrop-filter: blur(12px);
+      z-index: 9999;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding-top: 120px;
+    }
+
+    .search-overlay.active {
+      display: flex;
+    }
+
+    .search-overlay-inner {
+      width: 90%;
+      max-width: 600px;
+    }
+
+    .search-overlay-inner input {
+      width: 100%;
+      padding: 18px 24px;
+      font-size: 18px;
+      border: 2px solid var(--primary);
+      border-radius: var(--radius-xl);
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      outline: none;
+      font-family: "Inter", sans-serif;
+    }
+
+    .search-overlay .close-search {
+      position: absolute;
+      top: 32px;
+      right: 40px;
+      font-size: 32px;
+      color: #fff;
+      cursor: pointer;
+      background: none;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      .page-hero .container { grid-template-columns: 1fr; }
+      .news-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-particles">
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+    <div class="particle"></div><div class="particle"></div><div class="particle"></div><div class="particle"></div>
+  </div>
+
+  <!-- Navigation -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="index.html" class="nav-logo">
+        <img src="images/favicon-Ekiti-state-knowledge-zone-trans-2024.png" alt="EKZ Logo" class="logo-img">
+        <div class="logo-text">
+          <span class="brand">Ekiti Knowledge Zone</span>
+          <span class="tagline">Innovation Hub</span>
+        </div>
+      </a>
+      <div class="nav-right">
+        <div class="nav-links" id="navLinks">
+          <a href="index.html">Home</a>
+          <a href="about.html">About Us</a>
+          <a href="tenant-opportunity.html">Opportunities</a>
+          <a href="community-hub.html">Community Hub</a>
+          <a href="news-events.html" class="active">News & Events</a>
+          <a href="contact.html" class="nav-cta">Get Involved</a>
+          <div class="sidebar-socials">
+            <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          </div>
+        </div>
+
+        <!-- Theme Toggle -->
+        <button class="search-btn" id="searchBtn" aria-label="Search"><i class="ph ph-magnifying-glass"></i></button>
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+          <i class="ph ph-moon icon-moon"></i>
+          <i class="ph ph-sun icon-sun"></i>
+        </button>
+
+        <div class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="nav-overlay" id="navOverlay"></div>
+
+  <!-- Search Overlay -->
+  <div class="search-overlay" id="searchOverlay">
+    <div class="search-container">
+      <button class="close-search" id="closeSearch"><i class="ph ph-x"></i></button>
+      <form class="search-form">
+        <input type="text" placeholder="Search for opportunities, news, or hub info..." id="searchInput">
+      </form>
+    </div>
+  </div>
+
+  <!-- Page Hero -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero-text">
+        <h1>News and<br>Events</h1>
+        <a href="#news" class="hero-play" aria-label="Scroll down">
+          <i class="ph ph-arrow-down"></i>
+        </a>
+      </div>
+      <div class="page-hero-image">
+        <img src="images/neon-arrows.png" alt="Neon arrows">
+      </div>
+    </div>
+  </section>
+
+  <!-- News Grid -->
+  <section class="news-section" id="news">
+    <div class="container">
+      <div style="text-align:center; margin-bottom: 8px;">
+        <img src="images/favicon-Ekiti-state-knowledge-zone-trans-2024.png" alt="EKZ" style="width:56px;height:56px;">
+      </div>
+
+      <div class="news-grid">
+        <a href="news-detail.html?id=1" class="news-card fade-in">
+          <div class="news-card-img">
+            <img src="images/ekz-aerial-view.png" alt="EKZ transformation">
+          </div>
+          <div class="news-card-body">
+            <h3>Ekiti Knowledge Zone Set to Transform with $80 Million AfDB Investment</h3>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a href="news-detail.html?id=2" class="news-card fade-in">
+          <div class="news-card-img">
+            <img src="images/dollar-sign-neon.png" alt="$80 Million boost">
+          </div>
+          <div class="news-card-body">
+            <h3>$80 Million Boost for Ekiti Knowledge Zone Development</h3>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a href="news-detail.html?id=3" class="news-card fade-in">
+          <div class="news-card-img">
+            <img src="images/free-trade-stamp.png" alt="Free Trade Zone status">
+          </div>
+          <div class="news-card-body">
+            <h3>Free Trade Zone Status Granted to Ekiti Knowledge Zone</h3>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+
+        <a href="news-detail.html?id=4" class="news-card fade-in">
+          <div class="news-card-img">
+            <img src="images/neon-arrows.png" alt="Economic landscape">
+          </div>
+          <div class="news-card-body">
+            <h3>Ekiti Knowledge Zone Project: Transforming Nigeria's Economic Landscape</h3>
+            <span class="arrow">→</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="news-cta">
+    <div class="container">
+      <div class="cta-box fade-in">
+        <h2>Interested in learning more about EKZ?</h2>
+        <a href="#" class="btn btn-primary"><i class="ph ph-envelope"></i> Contact Us</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="nav-logo">
+            <img src="images/favicon-Ekiti-state-knowledge-zone-trans-2024.png" alt="EKZ Logo" class="logo-img">
+            <div class="logo-text">
+              <span class="brand">Ekiti Knowledge Zone</span>
+              <span class="tagline">Innovation Hub</span>
+            </div>
+          </a>
+          <p>Transforming Ekiti State into West Africa's premier technology and innovation hub through world-class infrastructure and collaborative partnerships.</p>
+          <div class="footer-socials">
+            <a href="#" aria-label="Facebook"><i class="ph ph-facebook-logo"></i></a>
+            <a href="#" aria-label="Instagram"><i class="ph ph-instagram-logo"></i></a>
+            <a href="#" aria-label="LinkedIn"><i class="ph ph-linkedin-logo"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="tenant-opportunity.html">Opportunities</a></li>
+            <li><a href="community-hub.html">Community Hub</a></li>
+            <li><a href="#">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Investment Guide</a></li>
+            <li><a href="#">Business Directory</a></li>
+            <li><a href="community-hub.html">Community Hub</a></li>
+            <li><a href="#">Media Kit</a></li>
+            <li><a href="#">FAQs</a></li>
+          </ul>
+        </div>
+        <div class="footer-col footer-newsletter">
+          <h4>Stay Updated</h4>
+          <p>Subscribe to our newsletter for the latest news and investment opportunities.</p>
+          <form class="newsletter-form" onsubmit="event.preventDefault()">
+            <input type="email" placeholder="Your email address" required>
+            <button type="submit">Subscribe</button>
+          </form>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Ekiti Knowledge Zone. All Rights Reserved.</p>
+        <div class="footer-bottom-links">
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a href="terms-of-service.html">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const themeToggle = document.getElementById('themeToggle');
+    const html = document.documentElement;
+    const savedTheme = localStorage.getItem('ekz-theme') || 'dark';
+    html.setAttribute('data-theme', savedTheme);
+    themeToggle.addEventListener('click', () => {
+      const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('ekz-theme', next);
+    });
+
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => navbar.classList.toggle('scrolled', window.scrollY > 50));
+
+    const navToggle = document.getElementById('navToggle');
+    const navLinks = document.getElementById('navLinks');
+    const navOverlay = document.getElementById('navOverlay');
+    function toggleNav() {
+      navToggle.classList.toggle('active');
+      navLinks.classList.toggle('open');
+      navOverlay.classList.toggle('active');
+      document.body.style.overflow = navLinks.classList.contains('open') ? 'hidden' : '';
+    }
+    navToggle.addEventListener('click', toggleNav);
+    navOverlay.addEventListener('click', toggleNav);
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        if (navLinks.classList.contains('open')) toggleNav();
+      });
+    });
+
+    // ===== SEARCH OVERLAY =====
+    const searchBtn = document.getElementById('searchBtn');
+    const searchOverlay = document.getElementById('searchOverlay');
+    const closeSearch = document.getElementById('closeSearch');
+    const searchInput = document.getElementById('searchInput');
+
+    function openSearch() {
+      searchOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      setTimeout(() => searchInput.focus(), 300);
+    }
+
+    function hideSearch() {
+      searchOverlay.classList.remove('active');
+      if (!navLinks.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
+    }
+
+    searchBtn.addEventListener('click', openSearch);
+    closeSearch.addEventListener('click', hideSearch);
+    searchOverlay.addEventListener('click', (e) => {
+      if (e.target === searchOverlay) hideSearch();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && searchOverlay.classList.contains('active')) hideSearch();
+    }); // Scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => { if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); } });
+    }, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+    document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
