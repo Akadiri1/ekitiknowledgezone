@@ -246,7 +246,6 @@ print_r($result);
 // require("Flutterwave-Rave-PHP-SDK/lib/TransactionVerification.php");
 // use Flutterwave\TransactionVerification;
 
-// $verify = new TransactionVerification("FLWPUBK-3b89b62623a703ab8fbc72741402c011-X","FLWSECK-c789df9e4953611f46cc13126e84f006-X","staging");
 // $result = $verify->verifyTransaction();
 // print_r($result);
 
