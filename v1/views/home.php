@@ -1,4 +1,4 @@
-<?php 
+    <?php 
   $active_page = 'home';
   $page_title = 'Ekiti Knowledge Zone — Africa\'s Premier Innovation & Technology Hub';
   $meta_description = 'Ekiti Knowledge Zone (EKZ) is a transformative technology and innovation hub in Ekiti State, Nigeria. Discover opportunities for businesses, investors, and the community.';
