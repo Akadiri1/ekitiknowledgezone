@@ -32,7 +32,7 @@ $currency = "NGN";
 
 
 // $query = array(
-//     "SECKEY" => "FLWSECK-a69a2e475fe63bdf6302fb2dace3b22b-X",
+//     "SECKEY" => getenv("RAVE_SECRETE"),
 //     "txref" => $_GET['txref']
 // );
 //

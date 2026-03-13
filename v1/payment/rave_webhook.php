@@ -535,10 +535,10 @@ exit();
 
 
 die();
-// $json["PBFPubKey"] = 'FLWPUBK-82b3dd14c27d064bc65cdb4a8ebe871b-X';
-// $json["PBFPubKey"] = 'FLWPUBK-152b9bb9bdc800a667ac03146ce0e604-X';
+// $json["PBFPubKey"] = getenv("RAVE_PUBLIC_KEY");
+// $json["PBFPubKey"] = getenv("RAVE_PUBLIC_KEY");
 // die(var_dump($json));
-// $json = ["recipientaccount"=>3095270743,"destbankcode"=>"011","PBFPubKey"=>"FLWPUBK-82b3dd14c27d064bc65cdb4a8ebe871b-X"];
+// $json = ["recipientaccount"=>3095270743,"destbankcode"=>"011","PBFPubKey"=>getenv("RAVE_PUBLIC_KEY")];
 // die(var_dump($json));
 // // Converts it into a PHP object
 // $data = json_decode($json,true);
